@@ -130,6 +130,38 @@ body {
     stroke: #95a5a6;
 }
 
+.credits-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e0ddd5;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.credits-section p {
+    margin: 0 0 8px 0;
+    font-weight: 500;
+}
+
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e4405f;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.instagram-link:hover {
+    transform: scale(1.05);
+}
+
+.instagram-icon {
+    width: 18px;
+    height: 18px;
+}
+
 .container {
     display: flex;
     flex-direction: column;
