@@ -1,0 +1,17 @@
+{
+  "name": "Jogo da Memória 3D",
+  "short_name": "Memória 3D",
+  "description": "Um jogo da memória realista com temática de papel de caderno.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

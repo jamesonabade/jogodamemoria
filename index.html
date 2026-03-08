@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#4CAF50">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="menu-button" class="menu-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    </button>
+
+    <div id="countdown" class="absolute-center hidden">3</div>
+
+    <audio id="bg-track" loop>
+        <source src="track.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="ticket-wrapper">
+            <div class="ticket">
+                <div class="ticket-base">
+                    <p id="random-numbers"></p>
+                </div>
+                <!-- Abas frontais -->
+                <div class="ticket-flap-left">
+                    <div class="flap-front">
+
+                    </div>
+                    <div class="flap-back"></div>
+                </div>
+                <div class="ticket-flap-right">
+                    <div class="flap-front">
+
+                    </div>
+                    <div class="flap-back"></div>
+                </div>
+            </div>
+        </div>
+        <button class="start-button">Começar</button>
+        <div class="grid-container hidden">
+        </div>
+    </div>
+
+    <!-- Modal de Dificuldade -->
+    <div id="difficulty-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="diff-modal-title">Dificuldade</h2>
+            <div id="difficulty-options" class="difficulty-options">
+                <!-- Botões gerados pelo JS -->
+            </div>
+            <div class="audio-control-wrapper">
+                <button id="toggle-audio" class="audio-toggle-btn">
+                    <svg id="icon-unmuted" class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <svg id="icon-muted" class="audio-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    <span id="audio-status-text">Música: ON</span>
+                </button>
+            </div>
+            <button id="close-difficulty" class="start-button" style="margin-top: 20px; background-color: #666;">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Resultado -->
+    <div id="game-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">Título</h2>
+            <p id="modal-message">Mensagem do jogo.</p>
+            <div id="correct-numbers-display" class="correct-numbers-container hidden">
+                <p>Os números eram:</p>
+                <div id="correct-numbers-list" class="correct-numbers-list"></div>
+            </div>
+            <div class="modal-buttons">
+                <button id="play-again-button" class="start-button">Jogar Novamente</button>
+                <button id="return-menu-button" class="start-button" style="background-color: #666;">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
